@@ -1,4 +1,7 @@
-# CRBC website &mdash; SnapPages to GitHub Pages
+# CRBC website &mdash; SnapPages to Cloudflare Pages
+
+**Dec 11 2026: moved to Cloudflare Pages + Pages CMS, launching Dec 25. The live checklist is
+`progress/LAUNCH.md`; the GitHub Pages launch steps below are history.**
 
 Started 2026-12-06. Goal: move calvaryroadbaptistchurch.org off SnapPages onto a
 site Claude builds and hosts for free on GitHub Pages, giving full design control

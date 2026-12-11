@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://calvaryroadbaptistchurch.org/sitemap.xml

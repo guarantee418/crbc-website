@@ -1,19 +1,25 @@
 #!/usr/bin/env python3
-"""Renders templates/*.html (Jinja2) into docs/ as static pages for GitHub Pages.
+"""Renders templates/*.html (Jinja2) with the content in content/*.yml into docs/.
 
-Run `python3 build.py` after editing anything in templates/ or assets/,
-then commit the docs/ folder. GitHub Pages (set to serve from main /docs)
-picks up the change automatically.
+Cloudflare Pages runs this on every push to main (build command
+`pip install -r requirements.txt && python build.py`, output folder `docs`),
+so an edit made in Pages CMS goes live by itself in a minute or two.
+Run it yourself only to preview locally.
 """
 import datetime
 import shutil
 from pathlib import Path
 
+import markdown as md
+import yaml
 from jinja2 import Environment, FileSystemLoader
+from markupsafe import Markup
 
 ROOT = Path(__file__).parent
 TEMPLATES = ROOT / "templates"
 OUT = ROOT / "docs"
+CONTENT = ROOT / "content"
+SITE_URL = "https://calvaryroadbaptistchurch.org"
 
 PAGES = {
     "index.html": {"title": "Home", "active": "home",
@@ -32,11 +38,25 @@ PAGES = {
                                "description": "Everything you need to know before your first Sunday at Calvary Road Baptist Church."},
     "giving.html": {"title": "Giving", "active": "giving",
                       "description": "Give online to Calvary Road Baptist Church."},
+    "teens.html": {"title": "Youth Group", "active": "",
+                    "description": "Another Generation, the youth group of Calvary Road Baptist Church."},
 }
 
 
+def load_content():
+    return {f.stem: yaml.safe_load(f.read_text(encoding="utf-8")) or {} for f in sorted(CONTENT.glob("*.yml"))}
+
+
+def tel(phone):
+    digits = "".join(c for c in str(phone) if c.isdigit())
+    return "+1" + digits if len(digits) == 10 else digits
+
+
 def main():
-    env = Environment(loader=FileSystemLoader(str(TEMPLATES)))
+    env = Environment(loader=FileSystemLoader(str(TEMPLATES)), autoescape=True)
+    env.filters["markdown"] = lambda text: Markup(md.markdown(text or ""))
+    env.filters["tel"] = tel
+    content = load_content()
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
@@ -44,14 +64,26 @@ def main():
     year = datetime.date.today().year
     for name, ctx in PAGES.items():
         template = env.get_template(name)
-        html = template.render(year=year, **ctx)
+        html = template.render(year=year, **content, **ctx)
         (OUT / name).write_text(html, encoding="utf-8")
         print(f"built {name}")
 
     # static assets
     shutil.copytree(ROOT / "assets", OUT / "assets")
 
-    # GitHub Pages: don't run content through Jekyll
+    # Cloudflare Pages extras (_redirects, robots.txt)
+    for f in (ROOT / "static").iterdir():
+        shutil.copy(f, OUT / f.name)
+
+    # sitemap for search engines
+    urls = "".join(
+        f"<url><loc>{SITE_URL}/{'' if n == 'index.html' else n[:-5]}</loc></url>" for n in PAGES
+    )
+    (OUT / "sitemap.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n',
+        encoding="utf-8")
+
+    # GitHub Pages preview: don't run content through Jekyll
     (OUT / ".nojekyll").touch()
 
     print(f"\nDone. {len(PAGES)} pages in {OUT}/")

@@ -1,51 +1,27 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="hero" style="--hero-img:url('https://storage1.snappages.site/MHK3VW/assets/images/16594108_5184x3456_500.jpg');padding:90px 20px 70px">
+<div class="hero" style="--hero-img:url('../images/page-banner.jpg');padding:90px 20px 70px">
   <h1>Ministries</h1>
   <p>Something for every age and every season of life.</p>
 </div>
 
 <section class="s"><div class="wrap">
   <div class="list-cards">
+    {% for m in ministries.ministries %}
     <div class="card">
-      <h3>Teens</h3>
-      <p>Garrett Greene is our church's Youth Pastor. He has been involved with youth since the Fall of 2015. He and his wife, Madison, now serve together to lead teens to live their lives for Christ. Our Youth Group stays active with regularly scheduled activities. Join our teen Sunday School class, or feel free to come out for our next activity. Also, check out our year-round youth program to stay up to date on the latest scores.</p>
+      <h3>{{ m.name }}</h3>
+      {{ m.text | markdown }}
+      {% if m.verse %}<p style="font-style:italic">{{ m.verse }}</p>{% endif %}
     </div>
-    <div class="card">
-      <h3>Sunday School</h3>
-      <p>Sunday Schools were first set up in the 1790s as an opportunity for working children to learn how to read, write, cypher, and learn the Bible. Today, Sunday Schools aim to continue that purpose in educating God's word. Calvary Road Baptist Church offers Sunday School every Sunday morning at 10 AM.</p>
-    </div>
-    <div class="card">
-      <h3>Bus Ministry</h3>
-      <p>Calvary Road Baptist Church operates a 40 foot bus seating up to 72 servicing the Indian Head/Bryans Road area. The purpose of the bus ministry is to carry out the great commission: (1) winning people to Jesus Christ, (2) baptizing the converts, and (3) discipling the converts. In the process of discipling, the bus ministry invites and presents the gospel to parents and children alike with the goal of seeing the whole family saved and serving the Lord.</p>
-      <p style="font-style:italic">Luke 14:23 &ndash; &ldquo;And the lord said unto the servant, Go out into the highways and hedges, and compel them to come in, that my house may be filled.&rdquo;</p>
-    </div>
-    <div class="card">
-      <h3>Junior Church</h3>
-      <p>Junior Church is led this year by Mr. Smoot and Mrs. Smoot. Mr. Smoot and his wife obtained assurance of their salvation in 1994 shortly after revival services. The Smoots are long-time members here at Calvary Road and have two adult children serving in church ministries. Mrs. Smoot loves to teach and they both desire to teach and train young people about God's love, His salvation, and how to live their lives for Christ all while being in a fun atmosphere.</p>
-      <p style="font-style:italic">Proverbs 22:6 &ndash; &ldquo;Train up a child in the way he should go: and when he is old, he will not depart from it.&rdquo;</p>
-    </div>
-    <div class="card">
-      <h3>Calvary's Cubs</h3>
-      <p>Elana, Naomi, and Charles lead the Calvary's Cubs program with a zeal for discipling, teaching, and training children to serve Jesus Christ. Calvary's Cubs meets every Wednesday from 8&ndash;8:30 PM. The program coincides with the school year and provides an opportunity for participants to rally, to learn challenging Bible lessons, to apply God's word through projects, to have fun with Bible games, and to receive awards for their hard work. Participants also have the opportunity to utilize what they have learned through regional competitions held every Spring.</p>
-      <p style="font-style:italic">Matthew 23:10 &ndash; &ldquo;&hellip;for one is your Master, even Christ.&rdquo;</p>
-    </div>
-    <div class="card">
-      <h3>Nursery</h3>
-      <p>The nursery is entrusted with the most important members of the church family. There is no greater treasure on this side of Heaven than the little ones God has given us. Service in the church nursery allows our church goers to focus on worship. The nursery welcomes you with friendly greetings and exceptional care of each child. The church nursery is available for all services.</p>
-      <p style="font-style:italic">Psalms 127:3 &ndash; &ldquo;Lo, children [are] an heritage of the LORD: [and] the fruit of the womb [is his] reward.&rdquo;</p>
-    </div>
+    {% endfor %}
   </div>
 </div></section>
 
 <section class="s tight"><div class="wrap">
   <span class="label">Scheduled Services</span>
   <div class="vgrid">
-    <div><b>Sunday School</b>10:00 AM</div>
-    <div><b>Morning Worship</b>11:00 AM</div>
-    <div><b>Evening Service</b>5:00 PM</div>
-    <div><b>Wed. Bible Study &amp; Prayer</b>7:00 PM</div>
-  </div>
+    {% for s in site.services %}<div><b>{{ s.name }}</b>{{ s.time }}</div>
+    {% endfor %}</div>
 </div></section>
 
 <section class="s tight"><div class="wrap">
