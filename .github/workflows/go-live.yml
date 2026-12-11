@@ -1,0 +1,33 @@
+# Points calvaryroadbaptistchurch.org (and www) at the new site, or back at SnapPages.
+# Only the @ and www records change; email and every other record are left alone (tools/go_live.py).
+#
+# Run by hand: Actions tab > "Website go-live" > Run workflow > pick check, switch or rollback.
+# The scheduled switch is added below only after Garrett approves the exact time.
+name: Website go-live
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check (changes nothing), switch (new site goes live) or rollback (back to SnapPages)"
+        required: true
+        default: check
+        type: choice
+        options: [check, switch, rollback]
+
+concurrency:
+  group: go-live
+  cancel-in-progress: false
+
+jobs:
+  go-live:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: python3 tools/go_live.py "${{ inputs.mode || 'check' }}"

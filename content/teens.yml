@@ -1,0 +1,9 @@
+# Youth group page (/teens, not in the menu). Edit in Pages CMS ("Teens page").
+title: "Another Generation"
+subtitle: "CRBC Youth Group"
+theme: "Watch Fall"
+links:
+  - label: "Daily Devotion Form"
+    url: "http://flr.ms/bpD"
+  - label: "Teen Church Form"
+    url: "https://share.fluro.io/form/66fd8c97befec100362be68e"

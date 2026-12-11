@@ -1,0 +1,3 @@
+# Old SnapPages addresses -> new pages (Cloudflare Pages reads this file).
+/servants   https://servants.calvaryroadbaptistchurch.org/   302
+/index      /            301
