@@ -1,22 +1,20 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="hero" style="--hero-img:url('https://storage1.snappages.site/MHK3VW/assets/images/22480581_9216x4608_2500.png')">
-  <h1>We're Saving a Seat for You</h1>
-  <p>You're invited this Sunday! Sunday School is at 10 AM and Morning Worship at 11 AM. We'd love to have you.</p>
+<div class="hero" style="--hero-img:url('../images/home-hero.jpg')">
+  <h1>{{ site.home_title }}</h1>
+  <p>{{ site.home_text }}</p>
   <div class="cta">
     <a class="btn" href="plan-your-visit.html">Plan Your Visit</a>
     <a class="btn ghost" href="media.html">Watch Live</a>
   </div>
 </div>
+{% if site.announcement %}<section class="s tight"><div class="wrap"><div class="join">{{ site.announcement | markdown }}</div></div></section>{% endif %}
 
 <section class="s"><div class="wrap">
   <span class="label">Join Us</span>
   <div class="vgrid">
-    <div><b>Sunday School</b>10:00 AM</div>
-    <div><b>Morning Worship</b>11:00 AM</div>
-    <div><b>Evening Service</b>5:00 PM</div>
-    <div><b>Wed. Bible Study &amp; Prayer</b>7:00 PM</div>
-  </div>
+    {% for s in site.services %}<div><b>{{ s.name }}</b>{{ s.time }}</div>
+    {% endfor %}</div>
   <p class="lead-s">Visiting today? <a href="connect.html">Please fill out a Connect Card</a> so we can say hello.</p>
 </div></section>
 
@@ -24,7 +22,7 @@
   <span class="label">Upcoming</span>
   <h2 class="big">Services &amp; Events</h2>
   <p class="lead-s">See the full calendar &mdash; services, Bible studies, and special events &mdash; on our events page.</p>
-  <div style="text-align:center;margin-top:24px"><a class="btn dark" href="https://calvaryroadbaptistchurchmd.snappages.site/" target="_blank" rel="noopener">See Full Calendar</a></div>
+  <div style="text-align:center;margin-top:24px"><a class="btn dark" href="{{ site.calendar_url }}" target="_blank" rel="noopener">See Full Calendar</a></div>
 </div></section>
 
 <section class="s tight"><div class="wrap">

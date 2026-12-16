@@ -1,24 +1,23 @@
 # Calvary Road Baptist Church &mdash; website
 
 The replacement for calvaryroadbaptistchurch.org (currently SnapPages), built as a
-plain static site so it can be hosted free on GitHub Pages instead.
+plain static site hosted free on Cloudflare Pages (project `crbc-website`). Launch plan: `progress/LAUNCH.md`.
 
 ## How it's built
 
 - `templates/*.html` &mdash; one Jinja2 template per page (shares `templates/base.html` for
   the header/nav/footer).
 - `assets/` &mdash; CSS (no build step, no framework).
-- `build.py` &mdash; renders the templates into `docs/`, which is what GitHub Pages serves
-  (Settings &rarr; Pages &rarr; Deploy from branch &rarr; `main` / `docs`).
+- `content/*.yml` &mdash; the words that change (service times, phone, missionaries, ministries,
+  teens page). Editors change these in **Pages CMS** (app.pagescms.org, set up by `.pages.yml`).
+- `build.py` &mdash; renders templates + content into `docs/`.
+- `.github/workflows/deploy.yml` &mdash; on every push to `main` (including Pages CMS saves) builds and
+  publishes to Cloudflare Pages. Needs repo secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
+- `.github/workflows/go-live.yml` + `tools/go_live.py` &mdash; point the domain at the new site, or back
+  at SnapPages (only the `@` and `www` records).
 
-To make a change: edit something in `templates/` or `assets/`, then:
-
-```bash
-python3 build.py
-```
-
-and commit both your edit and the regenerated `docs/` folder. Pages picks it up within
-a minute or two of the push.
+`docs/` is still committed so the old github.io preview keeps working; run `python3 build.py` and commit it
+until that preview is turned off.
 
 ## What's still backed by Subsplash
 

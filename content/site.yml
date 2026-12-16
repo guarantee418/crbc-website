@@ -1,0 +1,23 @@
+# Church details used on every page. Edit in Pages CMS ("Church details").
+phone: "(240) 412-7712"
+address_line1: "3880 Livingston Rd"
+address_line2: "Indian Head, MD 20640"
+services:
+  - name: "Sunday School"
+    time: "10:00 AM"
+  - name: "Morning Worship"
+    time: "11:00 AM"
+  - name: "Evening Service"
+    time: "5:00 PM"
+  - name: "Wed. Bible Study & Prayer"
+    time: "7:00 PM"
+facebook: "https://www.facebook.com/calvaryroadbaptistchurch.md"
+instagram: "https://www.instagram.com/calvaryroadbaptist/"
+youtube: "https://www.youtube.com/@calvaryroadbaptistchurchmd"
+giving_url: "https://subsplash.com/u/-MHK3VW/give"
+connect_url: "https://calvaryroadbaptistchurchmd.snappages.site/connect"
+calendar_url: "https://calvaryroadbaptistchurchmd.snappages.site/"
+home_title: "We're Saving a Seat for You"
+home_text: "You're invited this Sunday! Sunday School is at 10 AM and Morning Worship at 11 AM. We'd love to have you."
+# Optional notice shown under the home page banner (leave empty for none).
+announcement: ""

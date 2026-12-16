@@ -1,0 +1,71 @@
+# Pages CMS (app.pagescms.org): lets church editors change the website without code.
+# Every save is a commit to main; Cloudflare Pages rebuilds and publishes in a minute or two.
+media:
+  input: assets/images
+  output: assets/images
+content:
+  - name: site
+    label: Church details
+    type: file
+    path: content/site.yml
+    fields:
+      - { name: home_title, label: Home page headline, type: string }
+      - { name: home_text, label: Home page welcome, type: text }
+      - { name: announcement, label: Home page announcement (leave empty for none), type: text }
+      - name: services
+        label: Service times
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Service, type: string }
+          - { name: time, label: Time, type: string }
+      - { name: phone, label: Phone, type: string }
+      - { name: address_line1, label: Street address, type: string }
+      - { name: address_line2, label: City / state / ZIP, type: string }
+      - { name: facebook, label: Facebook link, type: string }
+      - { name: instagram, label: Instagram link, type: string }
+      - { name: youtube, label: YouTube link, type: string }
+      - { name: giving_url, label: Online giving link, type: string }
+      - { name: connect_url, label: Connect Card link, type: string }
+      - { name: calendar_url, label: Full calendar link, type: string }
+  - name: missions
+    label: Missions
+    type: file
+    path: content/missions.yml
+    fields:
+      - name: missionaries
+        label: Missionaries
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: place, label: Field / place, type: string }
+          - { name: details, label: "Address, phone, links (Markdown)", type: text }
+  - name: ministries
+    label: Ministries
+    type: file
+    path: content/ministries.yml
+    fields:
+      - name: ministries
+        label: Ministries
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Ministry, type: string }
+          - { name: text, label: "Description (Markdown)", type: text }
+          - { name: verse, label: "Verse (KJV, word for word)", type: string }
+  - name: teens
+    label: Teens page
+    type: file
+    path: content/teens.yml
+    fields:
+      - { name: title, label: Title, type: string }
+      - { name: subtitle, label: Subtitle, type: string }
+      - { name: theme, label: Current theme, type: string }
+      - name: links
+        label: Form links
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Button text, type: string }
+          - { name: url, label: Link, type: string }

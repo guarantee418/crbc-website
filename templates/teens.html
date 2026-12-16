@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero" style="--hero-img:url('../images/page-banner.jpg');padding:90px 20px 70px">
+  <h1>{{ teens.title }}</h1>
+  <p>{{ teens.subtitle }}{% if teens.theme %} &middot; {{ teens.theme }}{% endif %}</p>
+</div>
+
+<section class="s tight"><div class="wrap">
+  <div class="join">
+    <h2>Youth Group Forms</h2>
+    {% for l in teens.links %}<p><a class="btn" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a></p>
+    {% endfor %}
+  </div>
+</div></section>
+{% endblock %}

@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="hero" style="--hero-img:url('https://storage1.snappages.site/MHK3VW/assets/images/16594108_5184x3456_500.jpg');padding:90px 20px 70px">
+<div class="hero" style="--hero-img:url('../images/page-banner.jpg');padding:90px 20px 70px">
   <h1>Giving</h1>
   <p>&ldquo;For where your treasure is, there will your heart be also.&rdquo; &mdash; Matthew 6:21</p>
 </div>
@@ -8,7 +8,7 @@
 <section class="s"><div class="wrap">
   <span class="label">Why We Give</span>
   <p class="lead" style="text-align:center">God is generous and so He calls us to be as well. What we do with what God has given us shows the world where our hearts are at and helps proclaim the gospel. We want to glorify God with every area of our lives, and that includes what we do with our finances.</p>
-  <div style="text-align:center;margin-top:30px"><a class="btn" href="https://subsplash.com/u/-MHK3VW/give" target="_blank" rel="noopener">Give Now</a></div>
+  <div style="text-align:center;margin-top:30px"><a class="btn" href="{{ site.giving_url }}" target="_blank" rel="noopener">Give Now</a></div>
 </div></section>
 
 <section class="s tight"><div class="wrap">
@@ -16,7 +16,7 @@
     <h2>Have Questions or Need Help?</h2>
     <p>We'd love to hear from you. Reach out and we'll get back to you.</p>
     <a class="btn" href="connect.html">Get In Touch</a>
-    <p class="note" style="margin-top:16px">Or call us at <a href="tel:+12404127712">(240) 412-7712</a></p>
+    <p class="note" style="margin-top:16px">Or call us at <a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a></p>
   </div>
 </div></section>
 {% endblock %}
