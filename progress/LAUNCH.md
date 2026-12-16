@@ -10,9 +10,9 @@ Everything is set up and approved ahead; the switch itself is one scheduled run 
 | # | Step | Who | Status |
 |---|------|-----|--------|
 | 1 | Refit the site: own images, content in `content/*.yml`, Pages CMS (`.pages.yml`), Cloudflare deploy workflow, `/teens` page, old-address redirects, sitemap | Claude | Done (this PR) |
-| 2 | Sign in to Cloudflare (account guarantee418@gmail.com) in the Claude desktop browser pane | Garrett | Waiting |
-| 3 | Add zone calvaryroadbaptistchurch.org to Cloudflare (free plan) and copy every record below, all DNS only (grey cloud). Changes nothing live. | Claude | |
-| 4 | Make one API token: Pages Edit + DNS Edit for this zone only. Garrett pastes it into the repo's secrets himself (CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID). | Garrett, Claude guides | |
+| 2 | Sign in to Cloudflare (account guarantee418@gmail.com) | Garrett | Done Dec 16 (MacBook Pro) |
+| 3 | Add zone calvaryroadbaptistchurch.org to Cloudflare (free plan) and copy every record below, all DNS only (grey cloud). Changes nothing live. | Claude | Done Dec 16: zone pending, 17 records |
+| 4 | Make one API token: Pages Edit + DNS Edit for this zone only. Stored as repo secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID. | Garrett + Claude | Done Dec 16 (token "crbc-website deploy and go-live", no expiry) |
 | 5 | Merge this PR: first deploy makes the preview at https://crbc-website.pages.dev | Garrett OKs | |
 | 6 | Review the preview | Garrett | |
 | 7 | **Change nameservers** at Squarespace Domains to Cloudflare's two. Site, email and Servants keep working exactly as now. Wait for Cloudflare to say "Active". | Garrett OKs, then Claude or Garrett | |
@@ -21,6 +21,11 @@ Everything is set up and approved ahead; the switch itself is one scheduled run 
 | 10 | Dec 25: scheduled `switch`. Claude checks afterwards and reports. | automatic | |
 
 Do 7 by about Dec 18 so a week passes on Cloudflare before the switch.
+
+## Cloudflare (set up Dec 16 2026)
+
+Account 63b9bf16df89f1e7ef1da488194a9c94 (guarantee418@gmail.com). Zone calvaryroadbaptistchurch.org, Free plan,
+status pending. Nameservers to set at Squarespace (step 7): **alexa.ns.cloudflare.com** and **paul.ns.cloudflare.com**.
 
 ## Current DNS (read 2026-12-11 from public DNS; Cloudflare's import will also scan)
 
@@ -39,6 +44,8 @@ Registrar: Squarespace Domains.
 | servants | CNAME | crbc-servants.pages.dev | DNS only (Servants app) |
 | autodiscover | CNAME | adsredir.1and1.info | as is |
 | _domainconnect | CNAME | _domainconnect.domains.squarespace.com | as is |
+| _dmarc | TXT | v=DMARC1; p=none | as is (found by Cloudflare's scan) |
+| squarespace._domainkey | CNAME | squarespace-domainkey.squarespace-mail.com | as is (found by Cloudflare's scan) |
 
 Before step 7, compare Cloudflare's imported list with this table and with Squarespace's DNS page (it may hold
 records public lookups can't list, e.g. DKIM keys).
